@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07080c" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <div class="wrap">
+      <slot />
+      <footer>
+        <span>
+          © {year} {site.name}
+        </span>
+        <a href={site.github}>github.com/andrewbrooke</a>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 5rem;
+    padding-block: 2rem 2.5rem;
+    font-size: 0.8125rem;
+    color: var(--faint);
+    border-top: 1px solid var(--border);
+  }
+
+  footer a {
+    transition: color 0.15s;
+  }
+
+  footer a:hover {
+    color: var(--text);
+  }
+</style>

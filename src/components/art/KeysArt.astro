@@ -1,0 +1,94 @@
+---
+// Chordlight's lights on a keyboard, in its own palette: C major with the I chord held. Home is
+// ringed, chord notes land in gold, the rest of the scale wanders in teal, and F leans down to E.
+const NOTES = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C', 'D', 'E', 'F'];
+const LIGHT: Record<string, keyof typeof COLOUR> = {
+  C: 'home',
+  D: 'wander',
+  E: 'land',
+  F: 'lean',
+  G: 'land',
+  A: 'wander',
+  B: 'wander',
+};
+const COLOUR = { home: '#ffd66b', land: '#eaa53c', wander: '#33c7b5', lean: '#a87cff' };
+
+const X0 = 24;
+const Y0 = 52;
+const KEY_W = 32;
+const KEY_H = 124;
+const BLACK_W = 20;
+const BLACK_H = 76;
+const DOT_Y = 156;
+
+const whites = NOTES.map((note, i) => ({
+  x: X0 + i * KEY_W,
+  cx: X0 + i * KEY_W + KEY_W / 2,
+  light: LIGHT[note],
+}));
+// A black key sits after C, D, F, G and A.
+const blacks = NOTES.slice(0, -1).flatMap((note, i) =>
+  'CDFGA'.includes(note) ? [X0 + (i + 1) * KEY_W - BLACK_W / 2] : [],
+);
+---
+
+<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="keys-warmth" cx="0.5" cy="0.75" r="0.7">
+      <stop offset="0" stop-color="#3a2a1a" stop-opacity="0.9"></stop>
+      <stop offset="1" stop-color="#17130f" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="keys-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f4ec"></stop>
+      <stop offset="0.85" stop-color="#efe8dc"></stop>
+      <stop offset="1" stop-color="#ddd2c0"></stop>
+    </linearGradient>
+    <filter id="keys-glow" x="-1" y="-1" width="3" height="3">
+      <feGaussianBlur stdDeviation="4"></feGaussianBlur>
+    </filter>
+  </defs>
+  <rect width="400" height="200" fill="#17130f"></rect>
+  <rect width="400" height="200" fill="url(#keys-warmth)"></rect>
+  <text
+    x={X0}
+    y="34"
+    fill="#b6a894"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="11"
+    letter-spacing="1"
+  >
+    C MAJOR · I
+  </text>
+  {whites.map(({ x }) => (
+    <rect
+      x={x + 1}
+      y={Y0}
+      width={KEY_W - 2}
+      height={KEY_H}
+      rx="3"
+      fill="url(#keys-ivory)"
+      stroke="#bfae95"
+    />
+  ))}
+  {whites.map(({ cx, light }) => (
+    <g fill={COLOUR[light]} stroke={COLOUR[light]}>
+      <circle cx={cx} cy={DOT_Y} r="9" stroke="none" opacity="0.75" filter="url(#keys-glow)" />
+      <circle cx={cx} cy={DOT_Y} r="5" stroke="#4a3520" stroke-opacity="0.35" stroke-width="1" />
+      {light === 'home' && (
+        <circle cx={cx} cy={DOT_Y} r="9" fill="none" stroke={COLOUR.land} stroke-width="1.75" />
+      )}
+      {light === 'lean' && (
+        <path
+          d={`M${cx + 2.5} ${DOT_Y - 20}l-5 4 5 4`}
+          fill="none"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      )}
+    </g>
+  ))}
+  {blacks.map((x) => (
+    <rect x={x} y={Y0} width={BLACK_W} height={BLACK_H} rx="2" fill="#16110d" stroke="#0a0806" />
+  ))}
+</svg>
