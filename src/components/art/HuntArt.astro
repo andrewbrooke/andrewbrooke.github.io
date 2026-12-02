@@ -1,0 +1,131 @@
+---
+// Achievement Hunter's own screen, in its dark palette: the AP total walking a track of reward milestones toward
+// the title chest at 25,000, and the three best bets under it, each with its next tier's points and how far along
+// it is. Gold is anything that pays AP, as in the app.
+const GOLD = '#e6b955';
+const INK = '#ebe8e1';
+const MUTED = '#a29d93';
+const LINE = '#2e2f33';
+
+const X0 = 24;
+const X1 = 376;
+const TRACK_Y = 62;
+const MILESTONES = [22_500, 23_000, 23_500, 24_000, 24_500, 25_000];
+const NOW = 24_610;
+const at = (ap: number) =>
+  X0 + ((ap - MILESTONES[0]) / (MILESTONES.at(-1)! - MILESTONES[0])) * (X1 - X0);
+
+const ROWS = [
+  { y: 92, name: 132, facts: 96, progress: 0.82, points: '+10' },
+  { y: 128, name: 104, facts: 118, progress: 0.46, points: '+25' },
+  { y: 164, name: 148, facts: 84, progress: 0.64, points: '+5' },
+];
+const BAR_X = 62;
+const BAR_W = 270;
+---
+
+<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="hunt-warmth" cx="0.85" cy="0.1" r="0.8">
+      <stop offset="0" stop-color="#3a2c12" stop-opacity="0.9"></stop>
+      <stop offset="1" stop-color="#121315" stop-opacity="0"></stop>
+    </radialGradient>
+    <filter id="hunt-glow" x="-1" y="-1" width="3" height="3">
+      <feGaussianBlur stdDeviation="3"></feGaussianBlur>
+    </filter>
+  </defs>
+  <rect width="400" height="200" fill="#121315"></rect>
+  <rect width="400" height="200" fill="url(#hunt-warmth)"></rect>
+  <text
+    x={X0}
+    y="34"
+    fill="#b8ab8f"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="11"
+    letter-spacing="1"
+  >
+    24,610 AP · 390 TO 25,000
+  </text>
+
+  <line
+    x1={X0}
+    y1={TRACK_Y}
+    x2={X1}
+    y2={TRACK_Y}
+    stroke={LINE}
+    stroke-width="4"
+    stroke-linecap="round"
+  ></line>
+  <line
+    x1={X0}
+    y1={TRACK_Y}
+    x2={at(NOW)}
+    y2={TRACK_Y}
+    stroke={GOLD}
+    stroke-width="4"
+    stroke-linecap="round"
+    opacity="0.6"
+    filter="url(#hunt-glow)"
+  ></line>
+  <line
+    x1={X0}
+    y1={TRACK_Y}
+    x2={at(NOW)}
+    y2={TRACK_Y}
+    stroke={GOLD}
+    stroke-width="4"
+    stroke-linecap="round"
+  ></line>
+  {MILESTONES.slice(0, -1).map((ap) => (
+    <circle
+      cx={at(ap)}
+      cy={TRACK_Y}
+      r="4"
+      fill={ap <= NOW ? GOLD : '#1a1b1e'}
+      stroke={ap <= NOW ? GOLD : LINE}
+      stroke-width="2"
+    />
+  ))}
+  <circle cx={at(NOW)} cy={TRACK_Y} r="6" fill={INK} stroke={GOLD} stroke-width="2"></circle>
+  <path
+    d={`M${X1} ${TRACK_Y - 10}l10 10-10 10-10-10z`}
+    fill="#1a1b1e"
+    stroke={GOLD}
+    stroke-width="2"
+    stroke-linejoin="round"
+  ></path>
+
+  {ROWS.map(({ y, name, facts, progress, points }) => (
+    <g>
+      <rect x={X0} y={y} width="26" height="26" rx="4" fill="#1f2023" stroke={LINE}></rect>
+      <path
+        d={`M${X0 + 13} ${y + 6}l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z`}
+        fill={GOLD}
+        opacity="0.85"
+      ></path>
+      <rect x={BAR_X} y={y + 1} width={name} height="7" rx="3.5" fill={INK} opacity="0.85"></rect>
+      <rect
+        x={BAR_X}
+        y={y + 12}
+        width={facts}
+        height="5"
+        rx="2.5"
+        fill={MUTED}
+        opacity="0.45"
+      ></rect>
+      <rect x={BAR_X} y={y + 22} width={BAR_W} height="3" rx="1.5" fill={LINE}></rect>
+      <rect x={BAR_X} y={y + 22} width={BAR_W * progress} height="3" rx="1.5" fill={GOLD}></rect>
+      <text
+        x={X1}
+        y={y + 9}
+        text-anchor="end"
+        fill={GOLD}
+        font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="11"
+        font-weight="600"
+      >
+        {points}
+      </text>
+    </g>
+  ))}
+</svg>

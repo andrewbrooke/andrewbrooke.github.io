@@ -1,3 +1,4 @@
+import HuntArt from '../components/art/HuntArt.astro';
 import KeysArt from '../components/art/KeysArt.astro';
 import SortArt from '../components/art/SortArt.astro';
 
@@ -34,5 +35,16 @@ export const projects: Project[] = [
     live: 'https://pixel-sort-ts.vercel.app',
     source: 'https://github.com/andrewbrooke/pixel-sort-ts',
     Art: SortArt,
+  },
+  {
+    name: 'Achievement Hunter',
+    summary:
+      'Which Guild Wars 2 achievements you are closest to, and the shortest path to your next reward.',
+    description:
+      'Reads your progress from the official GW2 API with your own key, totals your achievement points, and ranks what is left by how close you are and how many players have finished it. Runs entirely in the browser: no server, and the key never leaves your machine except to ArenaNet.',
+    tags: ['TypeScript', 'React', 'Tailwind', 'GW2 API'],
+    live: 'https://andrewbrooke.github.io/gw2-achievement-hunter/',
+    source: 'https://github.com/andrewbrooke/gw2-achievement-hunter',
+    Art: HuntArt,
   },
 ];

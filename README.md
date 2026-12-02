@@ -30,8 +30,9 @@ role and intro at the top of the page are in `src/data/site.ts`.
 `.github/workflows/deploy.yml` builds and deploys on every push to `master`. One-time setup:
 Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 
-chordlight is published from its own repo at `/chordlight/` on the same origin, so no page here may
-use that path, or the path of any other project site.
+chordlight and Achievement Hunter are published from their own repos at `/chordlight/` and
+`/gw2-achievement-hunter/` on the same origin, so no page here may use those paths, or the path of
+any other project site.
 
 ## Dependencies
 
