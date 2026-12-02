@@ -37,7 +37,7 @@ export const projects: Project[] = [
     Art: SortArt,
   },
   {
-    name: 'Achievement Hunter',
+    name: 'GW2 Achievement Hunter',
     summary:
       'Which Guild Wars 2 achievements you are closest to, and the shortest path to your next reward.',
     description:
